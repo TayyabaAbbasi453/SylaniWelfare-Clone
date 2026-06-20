@@ -1,0 +1,54 @@
+<section class="media-section">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="section-header">
+      <span class="section-tag">Latest Update</span>
+      <h2 class="section-title">Media <span class="highlight">Updates</span></h2>
+      <p class="section-subtitle">
+        Making a difference in the lives of thousands every day through<br />
+        comprehensive welfare programs
+      </p>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="media-grid">
+      <div class="media-card" *ngFor="let item of mediaItems">
+
+        <!-- Thumbnail -->
+        <div class="media-thumb">
+          <img [src]="item.thumbnail" [alt]="item.title" class="thumb-img" loading="lazy" />
+
+          <!-- Video Badge -->
+          <span class="video-badge" *ngIf="item.type === 'video'">
+            <i class="bi bi-play-fill"></i> Video
+          </span>
+
+          <!-- Play Button Overlay -->
+          <div class="play-overlay" *ngIf="item.type === 'video'">
+            <div class="play-circle">
+              <i class="bi bi-play-fill"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div class="media-info">
+          <span class="media-date">
+            <i class="bi bi-clock"></i> {{ item.date }}
+          </span>
+          <h3 class="media-title">{{ item.title }}</h3>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- See More Button -->
+    <div class="see-more-wrap">
+      <a href="/media" class="see-more-btn">
+        SEE MORE <i class="bi bi-chevron-right"></i>
+      </a>
+    </div>
+
+  </div>
+</section>

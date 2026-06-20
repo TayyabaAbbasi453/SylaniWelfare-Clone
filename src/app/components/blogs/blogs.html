@@ -1,0 +1,53 @@
+<section class="blogs-section">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="section-header">
+      <span class="section-tag">Our Blog</span>
+      <h2 class="section-title">Latest <span class="highlight">News & Updates</span></h2>
+      <p class="section-subtitle">
+        Stay informed about our latest initiatives, success stories,
+        and updates from the field.
+      </p>
+    </div>
+
+    <!-- Blog Grid -->
+    <div class="blogs-grid">
+      <!-- [class.featured]="i === 0"  ← yeh remove karein -->
+<div class="blog-card" *ngFor="let blog of blogs">
+        <!-- Image -->
+        <div class="blog-image-wrap">
+          <img [src]="blog.image" [alt]="blog.title" class="blog-img" loading="lazy" />
+          <span class="blog-category">{{ blog.category }}</span>
+        </div>
+
+        <!-- Content -->
+        <div class="blog-content">
+          <div class="blog-meta">
+            <span class="meta-item">
+              <i class="bi bi-calendar3"></i> {{ blog.date }}
+            </span>
+            <span class="meta-divider">•</span>
+            <span class="meta-item">
+              <i class="bi bi-person"></i> {{ blog.author }}
+            </span>
+          </div>
+          <h3 class="blog-title">{{ blog.title }}</h3>
+          <p class="blog-excerpt">{{ blog.excerpt }}</p>
+          <a [href]="blog.link" class="read-more">
+            Read More <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- View All Button -->
+    <div class="view-all-wrap">
+      <a href="/blogs" class="view-all-btn">
+        See More <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+  </div>
+</section>

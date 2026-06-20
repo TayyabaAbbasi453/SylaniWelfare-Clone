@@ -1,0 +1,40 @@
+<section class="latest-news-section">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="section-header">
+      <span class="section-tag">Latest News</span>
+      <h2 class="section-title">Latest <span class="highlight">News</span></h2>
+      <p class="section-subtitle">Stay informed about our latest activities, events, and community impact</p>
+    </div>
+
+    <!-- 4 Column Grid -->
+    <div class="news-grid">
+      <div class="news-card" *ngFor="let item of newsItems">
+
+        <!-- Image -->
+        <div class="news-thumb">
+          <img [src]="item.image" [alt]="item.title" class="news-img" loading="lazy" />
+          <span class="news-badge">News</span>
+        </div>
+
+        <!-- Info -->
+        <div class="news-info">
+          <span class="news-date">
+            <i class="bi bi-clock"></i> {{ item.date }}
+          </span>
+          <h3 class="news-title">{{ item.title }}</h3>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- See More -->
+    <div class="see-more-wrap">
+      <a href="/news" class="see-more-btn">
+        SEE MORE <i class="bi bi-chevron-right"></i>
+      </a>
+    </div>
+
+  </div>
+</section>

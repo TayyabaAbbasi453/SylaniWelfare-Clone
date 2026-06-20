@@ -1,0 +1,66 @@
+<section class="what-we-do-section">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="section-header">
+      <span class="section-tag">Our Initiatives</span>
+      <h2 class="section-title">What We Are <span class="highlight">Doing</span></h2>
+      <p class="section-subtitle">
+        Our organization has a long tradition of serving humanity and empowering the underprivileged.
+        We are committed to making a tangible difference in the lives of those in need.
+      </p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+      <button
+        *ngFor="let tab of tabs"
+        class="tab-btn"
+        [class.active]="activeTab === tab.key"
+        (click)="setTab(tab.key)"
+      >
+        {{ tab.label }}
+      </button>
+    </div>
+
+    <!-- Grid -->
+    <div class="initiatives-grid">
+      <div
+        class="grid-item"
+        *ngFor="let item of filteredItems"
+        [class.featured]="item.featured"
+      >
+        <!-- Featured Card (Clean Water) -->
+        <ng-container *ngIf="item.featured; else normalCard">
+          <div class="featured-card">
+            <span class="featured-label">{{ item.statLabel }}</span>
+            <p class="featured-sub">We Help</p>
+            <h3 class="featured-number">{{ item.statNumber }}</h3>
+            <div class="featured-line"></div>
+          </div>
+        </ng-container>
+
+        <!-- Normal Image Card -->
+        <ng-template #normalCard>
+          <div class="image-card">
+            <img [src]="item.image" [alt]="item.title" class="card-img" loading="lazy" />
+            <div class="card-overlay"></div>
+
+            <!-- Default Label -->
+            <span class="card-label">{{ item.title }}</span>
+
+            <!-- Hover Stats Overlay -->
+            <div class="hover-stats" *ngIf="item.statNumber">
+              <span class="hover-stat-label">{{ item.statLabel }}</span>
+              <p class="hover-stat-sub">We Help</p>
+              <h3 class="hover-stat-number">{{ item.statNumber }}</h3>
+              <div class="hover-stat-line"></div>
+            </div>
+
+          </div>
+        </ng-template>
+      </div>
+    </div>
+
+  </div>
+</section>

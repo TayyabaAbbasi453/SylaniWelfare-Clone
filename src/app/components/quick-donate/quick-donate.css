@@ -1,0 +1,335 @@
+/* ===== Quick Donate Section ===== */
+:root {
+  --green: #8dc63f;
+  --dark: #1a1a2e;
+  --text-muted: #666;
+  --white: #fff;
+  --radius: 16px;
+  --transition: 0.3s ease;
+}
+
+.quick-donate-section {
+  padding: 70px 0 80px;
+  background: #f9f9f9;
+  font-family: 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+.section-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.section-title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: dark;
+  margin: 0 0 10px;
+
+  .highlight {
+    color: green;
+  }
+}
+
+.section-subtitle {
+  color: text-muted;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* Category Tabs */
+.category-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.tab-btn {
+  padding: 10px 24px;
+  border-radius: 50px;
+  border: 2px solid transparent;
+  background: transparent;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #444;
+  cursor: pointer;
+  transition: all transition;
+
+  &:hover {
+    color: green;
+    border-color: green;
+  }
+
+  &.active {
+    background: green;
+    color: white;
+    border-color: green;
+    box-shadow: 0 4px 15px rgba(141, 198, 63, 0.35);
+  }
+}
+
+/* Slider */
+.cards-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.nav-btn {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #ddd;
+  background: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: #333;
+  transition: all transition;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+
+  &:hover:not(:disabled) {
+    background: green;
+    color: white;
+    border-color: green;
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+}
+
+.cards-viewport {
+  flex: 1;
+  overflow: hidden;
+  border-radius: radius;
+}
+
+.cards-track {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+/* Single Card */
+.donate-card {
+  min-width: 520px;
+  flex: 0 0 520px;
+  border-radius: radius;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.1);
+  display: flex;
+  transition: transform transition, box-shadow transition;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* .card-image-wrap {
+  position: relative;
+  width: 50%;
+  flex-shrink: 0;
+
+  img.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+} */
+
+.card-image-wrap {
+  overflow: hidden;  /* ← zaroori hai, zoom bahar na jaye */
+ position: relative;
+  img.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transform: scale(1.05);           /* thoda zoom in by default */
+    transition: transform 0.4s ease;
+  }
+}
+
+/* Hover pe zoom out */
+.donate-card:hover .card-img {
+  transform: scale(1);   /* ← zoom out effect */
+}
+.card-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;        /* ← image ke top-right corner pe */
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  z-index: 2;         /* ← image ke upar rahega */
+}
+
+.card-body {
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: dark;
+  margin: 0 0 12px;
+  line-height: 1.35;
+}
+
+.card-desc {
+  color: text-muted;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin: 0 0 20px;
+  flex: 1;
+}
+
+.donate-btn {
+  display: inline-block;
+  padding: 12px 22px;
+  background: white;
+  border: 2px solid #ddd;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: dark;
+  text-decoration: none;
+  text-align: center;
+  letter-spacing: 0.5px;
+  transition : all transition;
+  align-self: flex-start;
+
+  &:hover {
+    background: green;
+    border-color: green;
+    color: white;
+    box-shadow: 0 4px 15px rgba(141, 198, 63, 0.4);
+  }
+}
+
+/* Dots */
+/* .slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+} */
+
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+}
+.donate{
+  display: block;
+  margin: 20px auto 0;  /* ✅ auto left/right = center */
+  background: white;
+  border: 2px solid #ddd;
+  
+  padding: 12px 22px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: dark;
+  text-decoration: none;
+  text-align: center;
+  letter-spacing: 0.5px;
+  transition : all transition;
+  align-self: flex-start;
+
+   &:hover {
+    background: green;
+    border-color: green;
+    color: white;
+    box-shadow: 0 4px 15px rgba(141, 198, 63, 0.4);
+  }
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ccc;
+  cursor: pointer;
+  transition: all transition;
+
+
+  &.active {
+    background: green;
+    transform: scale(1.3);
+  }
+
+  &:hover {
+    background: green;
+  }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .donate-card {
+    min-width: calc(50vw - 60px);
+    flex: 0 0 calc(50vw - 60px);
+  }
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 1.9rem;
+  }
+
+  .donate-card {
+    min-width: calc(100vw - 100px);
+    flex: 0 0 calc(100vw - 100px);
+    flex-direction: column;
+  }
+
+  .card-image-wrap {
+    width: 100%;
+    height: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .category-tabs {
+    gap: 6px;
+  }
+
+  .tab-btn {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+
+  .nav-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+}

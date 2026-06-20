@@ -1,0 +1,29 @@
+
+<section class="impact-section">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="section-header">
+      <h2 class="section-title">Our Impact <span class="highlight">In Numbers</span></h2>
+      <p class="section-subtitle">Real-time data showing our commitment to serving humanity</p>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <div class="stat-card" *ngFor="let stat of stats">
+        <div class="stat-icon">
+          <i [class]="stat.icon"></i>
+        </div>
+        <div class="stat-number">{{ stat.displayValue }}</div>
+        <div class="stat-label">{{ stat.label }}</div>
+      </div>
+    </div>
+
+    <!-- Bottom CTA -->
+    <div class="impact-cta">
+      <p class="cta-text">Join us in serving nearly <strong>450,000</strong> underprivileged people daily</p>
+      <a href="/donate" class="cta-btn">Be Part of Change <span>›</span></a>
+    </div>
+
+  </div>
+</section>

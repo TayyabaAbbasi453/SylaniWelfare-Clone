@@ -1,0 +1,75 @@
+<section class="live-appeals-section">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="section-header">
+      <span class="section-tag">our initiatives</span>
+      <h2 class="section-title">Live <span class="highlight">Appeals</span></h2>
+      <p class="section-subtitle">
+        Making a difference in the lives of thousands every day through comprehensive welfare programs
+      </p>
+    </div>
+
+    <!-- Carousel -->
+    <div class="carousel-wrapper">
+
+      <!-- Left Panel - Active Appeal Info -->
+      <div class="carousel-left">
+        <div class="active-content" *ngIf="appeals[activeIndex] as active">
+          <h3 class="active-title">{{ active.title }}</h3>
+          <p class="active-desc">{{ active.description }}</p>
+          <a [href]="active.link" class="donate-btn">
+            Donate Now <span class="btn-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Panel - Image Carousel -->
+      <div class="carousel-right">
+
+        <!-- Main Image -->
+        <div class="main-image-wrap">
+          <img
+            [src]="appeals[activeIndex].image"
+            [alt]="appeals[activeIndex].title"
+            class="main-img"
+          />
+          <!-- Prev Button -->
+          <button class="nav-btn nav-prev" (click)="prev()" aria-label="Previous">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <!-- Next Button -->
+          <button class="nav-btn nav-next" (click)="next()" aria-label="Next">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </div>
+
+        <!-- Thumbnail Strip -->
+        <div class="thumbnails">
+          <div
+            class="thumb-item"
+            *ngFor="let appeal of appeals; let i = index"
+            [class.active]="i === activeIndex"
+            (click)="goTo(i)"
+          >
+            <img [src]="appeal.image" [alt]="appeal.title" class="thumb-img" />
+            <div class="thumb-overlay"></div>
+            <span class="thumb-label">{{ appeal.title }}</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Dots -->
+    <div class="carousel-dots">
+      <span
+        *ngFor="let appeal of appeals; let i = index"
+        class="dot"
+        [class.active]="i === activeIndex"
+        (click)="goTo(i)"
+      ></span>
+    </div>
+
+  </div>
+</section>

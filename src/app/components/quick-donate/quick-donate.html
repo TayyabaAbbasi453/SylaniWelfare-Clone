@@ -1,0 +1,67 @@
+<section class="quick-donate-section">
+  <div class="container">
+    <!-- Header -->
+    <div class="section-header">
+      <h2 class="section-title">Quick <span class="highlight">Donate</span></h2>
+      <p class="section-subtitle">Choose your cause and make an impact today</p>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="category-tabs">
+      <button
+        *ngFor="let cat of categories"
+        class="tab-btn"
+        [class.active]="activeCategory === cat.key"
+        (click)="setCategory(cat.key)"
+      >
+        {{ cat.label }}
+      </button>
+    </div>
+
+    <!-- Cards Slider -->
+    <div class="cards-wrapper">
+      <button class="nav-btn prev-btn" (click)="prevSlide()" [disabled]="currentIndex === 0">&#8592;</button>
+
+      <div class="cards-viewport">
+        <div
+          class="cards-track"
+          [style.transform]="'translateX(-' + (currentIndex * slideWidth) + 'px)'"
+        >
+          <div
+            class="donate-card"
+            *ngFor="let card of filteredCards"
+          >
+          <div class="card-image-wrap">
+  <img [src]="card.image" [alt]="card.title" class="card-img" />
+  <span class="card-badge" [style.background]="card.badgeColor">{{ card.badge }}</span>
+  <!--  ↑ image ke saath andar hona chahiye, card-body ke bahar -->
+</div>
+            <div class="card-body">
+              <h3 class="card-title">{{ card.title }}</h3>
+              <p class="card-desc">{{ card.description }}</p>
+              <a [href]="card.link" class="donate-btn">DONATE NOW</a>
+            </div>
+          </div>
+        </div> 
+
+      </div>
+
+      <button class="nav-btn next-btn" (click)="nextSlide()" [disabled]="currentIndex >= maxIndex">&#8594;</button>
+    </div>
+
+
+                 <!-- Dots + Button ek saath center mein -->
+<div class="cards-bottom">
+  <div class="slider-dots">
+    <span
+      *ngFor="let dot of dotsArray; let i = index"
+      class="dot"
+      [class.active]="i === currentIndex"
+      (click)="goToSlide(i)"
+    ></span>
+  </div>
+
+  <button class="donate">DONATE NOW</button>
+</div>         
+  </div>
+</section>

@@ -1,0 +1,65 @@
+<section class="testimonials-section">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="section-header">
+      <span class="section-tag">Our Testimonials</span>
+      <h2 class="section-title">What They <span class="highlight">Say?</span></h2>
+      <p class="section-subtitle">
+        Making a difference in the lives of thousands every day through<br />
+        comprehensive welfare programs
+      </p>
+    </div>
+
+    <!-- Carousel -->
+    <div class="testimonials-wrapper">
+      <!-- Prev -->
+      <button class="nav-btn nav-prev" (click)="prev()" [disabled]="currentIndex === 0">&#8592;</button>
+
+      <!-- Cards -->
+      <div class="cards-viewport">
+        <div class="cards-track" [style.transform]="'translateX(-' + (currentIndex * slidePercent) + '%)'">
+          <div class="testimonial-card" *ngFor="let t of testimonials">
+
+            <!-- Top Row -->
+            <div class="card-top">
+              <div class="person-info">
+                <img [src]="t.image" [alt]="t.name" class="avatar" />
+                <div class="person-details">
+                  <h4 class="person-name">{{ t.name }}</h4>
+                  <p class="person-role">{{ t.role }}</p>
+                  <div class="rating">
+                    <i class="bi bi-star-fill" *ngFor="let s of [1,2,3,4,5]" [class.half]="s > t.rating"></i>
+                    <span class="rating-num">({{ t.rating }})</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card-meta">
+                <span class="quote-icon">&ldquo;</span>
+                <span class="time-ago">{{ t.timeAgo }}</span>
+              </div>
+            </div>
+
+            <!-- Review Text -->
+            <p class="review-text">{{ t.review }}</p>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Next -->
+      <button class="nav-btn nav-next" (click)="next()" [disabled]="currentIndex >= maxIndex">&#8594;</button>
+    </div>
+
+    <!-- Dots -->
+    <!-- <div class="dots">
+      <span
+        *ngFor="let d of dotsArray; let i = index"
+        class="dot"
+        [class.active]="i === currentIndex"
+        (click)="goTo(i)"
+      ></span>
+    </div> -->
+
+  </div>
+</section>
